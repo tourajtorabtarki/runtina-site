@@ -9,7 +9,7 @@
 <meta name="description" content="RunTina by Tina World Systems. Queen Tina, sunflower-yellow and black, golden Achaemenid crown. Everyone is a director now. tinaworldsystem.top">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Vazirmatn:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --black:#050505; --panel:#0e0d09; --panel2:#15130c;
@@ -184,7 +184,6 @@ h2 .y{color:var(--yellow)}
 .quote{text-align:center;padding:78px 20px 4px}
 .quote blockquote{margin:0 auto;max-width:760px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.35;color:#fff}
 .quote blockquote .y{color:var(--yellow)}
-.quote .fa{font-family:"Vazirmatn",sans-serif;font-style:normal;font-weight:900;font-size:clamp(1.2rem,3.6vw,1.6rem);color:var(--yellow);margin-top:22px}
 .quote figcaption{color:var(--muted);margin-top:14px;font-weight:700;line-height:1.9}
 
 .contact{
@@ -199,6 +198,30 @@ h2 .y{color:var(--yellow)}
   padding:17px 36px;border-radius:999px;word-break:break-all;
   box-shadow:0 12px 44px rgba(255,212,0,.38);
 }
+.req-form{max-width:640px;margin:0 auto;text-align:left;display:grid;gap:18px}
+.field label{display:block;font-weight:900;font-size:1.02rem;margin-bottom:8px}
+.field input,.field textarea{
+  width:100%;background:rgba(0,0,0,.55);border:1.5px solid var(--line);
+  border-radius:16px;color:var(--ink);font:inherit;font-size:1.05rem;
+  padding:15px 18px;min-height:56px;
+}
+.field textarea{min-height:150px;resize:vertical;line-height:1.7}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.65}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--yellow);
+  box-shadow:0 0 0 3px rgba(255,212,0,.22);
+}
+.req-btn{
+  background:var(--yellow);color:#000;border:none;border-radius:999px;
+  font-size:1.15rem;font-weight:900;padding:17px 36px;min-height:62px;width:100%;
+  box-shadow:0 12px 44px rgba(255,212,0,.38);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.req-btn:hover{transform:translateY(-2px);box-shadow:0 18px 54px rgba(255,212,0,.52)}
+.req-btn:active{transform:scale(.98)}
+.form-note{color:var(--muted);font-size:.92rem;line-height:1.7;text-align:center;margin:0!important}
+.or-line{color:var(--muted);margin:26px auto 0!important}
+.or-line a{color:var(--yellow);font-weight:900;word-break:break-all}
 footer{margin-top:78px;border-top:1px solid var(--line);padding:34px 20px 48px;text-align:center;color:var(--muted);line-height:2.1;font-size:.96rem}
 footer .f-brand{font-weight:900;color:#fff;letter-spacing:.06em}
 footer .f-brand b{color:var(--yellow)}
@@ -218,7 +241,7 @@ footer .dom{color:var(--gold);font-weight:800}
       <a href="#film">The Film</a>
       <a href="#director">Director</a>
       <a href="#world">Tina's World</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Request a Film</a>
       <a href="#film" class="nav-cta">▶ Run Tina</a>
     </div>
   </div>
@@ -354,15 +377,30 @@ footer .dom{color:var(--gold);font-weight:800}
 
   <figure class="quote">
     <blockquote>“We plant, <span class="y">so others may eat.</span>”</blockquote>
-    <div class="fa">«ما بکاریم، دیگران بخورند»</div>
-    <figcaption>Touraj Torabtarki — Founder, Tina World Systems<br>Encino, California</figcaption>
+    <figcaption>Tina World Systems</figcaption>
   </figure>
 
   <section id="contact" style="padding-top:14px">
     <div class="contact">
-      <h2>Direct with <span class="y">Tina</span></h2>
-      <p>For collaboration, light education, or any question about RunTina and Tina World Systems, write directly to the founder.</p>
-      <a class="mail" href="mailto:touraj@tinaworldsystems.com?subject=RunTina">touraj@tinaworldsystems.com</a>
+      <h2>Request your <span class="y">film</span></h2>
+      <p>Want a film of your own? Write your name, your email, and your idea — Queen Tina reviews every request. 👑</p>
+      <form class="req-form" id="filmRequest">
+        <div class="field">
+          <label for="reqName">Your name</label>
+          <input id="reqName" name="name" type="text" autocomplete="name" required placeholder="e.g. Sara">
+        </div>
+        <div class="field">
+          <label for="reqEmail">Your email</label>
+          <input id="reqEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="reqIdea">Your film idea</label>
+          <textarea id="reqIdea" name="idea" required placeholder="Tell the story in a few lines: who is in it, where it happens, and how it ends."></textarea>
+        </div>
+        <button class="req-btn" type="submit">🎬&nbsp; Send my request</button>
+        <p class="form-note">Pressing send opens your email app with the request already written — just press Send there, and it goes straight to Tina World Systems.</p>
+      </form>
+      <p class="or-line">Or write directly: <a href="mailto:touraj@tinaworldsystems.com?subject=RunTina">touraj@tinaworldsystems.com</a></p>
     </div>
   </section>
 
@@ -400,6 +438,17 @@ footer .dom{color:var(--gold);font-weight:800}
   });
   film.addEventListener("click", function(){
     if (film.paused) film.play(); else film.pause();
+  });
+  document.getElementById("filmRequest").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("reqName").value.trim();
+    var email = document.getElementById("reqEmail").value.trim();
+    var idea = document.getElementById("reqIdea").value.trim();
+    var subject = "RunTina film request — " + name;
+    var body = "Name: " + name + "\nEmail: " + email + "\n\nMy film idea:\n" + idea + "\n";
+    window.location.href = "mailto:touraj@tinaworldsystems.com"
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
   });
   syncBtn();
 })();
